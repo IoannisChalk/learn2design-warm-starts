@@ -97,6 +97,32 @@ python tools/validate_submission.py submission.zip --run-local --max-time-second
 
 Omit `--max-time-seconds` to use the official four-hour budget.
 
+## Acknowledgments and references
+
+We thank the Learn2Design 2026 organizers for the simulator, the dataset and the evaluation.
+
+- J. Klimesch, L. Sefa, S. Basu, P. Kanagasabapathi, S. Arlt, X. Gu, T. Christie, C. Doumont, A. Freise, R. Adhikari, P. Hennig, M. Krenn. *Learn2Design 2026: A Physics Experiment Design Competition for Gravitational-Wave Detectors*, 2026. https://github.com/artificial-scientist-lab/Learn2Design-2026
+- M. Krenn, Y. Drori, R. X. Adhikari. *Digital Discovery of Interferometric Gravitational Wave Detectors*. Physical Review X 15, 021012 (2025). https://doi.org/10.1103/PhysRevX.15.021012
+
+```bibtex
+@misc{learn2design2026,
+  title  = {Learn2Design 2026: A Physics Experiment Design Competition for Gravitational-Wave Detectors},
+  author = {Klimesch, Jonathan and Sefa, Laurin and Basu, Soham and Kanagasabapathi, Priya and Arlt, S{\"o}ren and Gu, Xuemei and Christie, Thomas and Doumont, Colin and Freise, Andreas and Adhikari, Rana and Hennig, Philipp and Krenn, Mario},
+  year   = {2026},
+  url    = {https://github.com/artificial-scientist-lab/Learn2Design-2026}
+}
+
+@article{krenn2025digital,
+  title   = {Digital Discovery of Interferometric Gravitational Wave Detectors},
+  author  = {Krenn, Mario and Drori, Yehonathan and Adhikari, Rana X.},
+  journal = {Physical Review X},
+  volume  = {15},
+  pages   = {021012},
+  year    = {2025},
+  doi     = {10.1103/PhysRevX.15.021012}
+}
+```
+
 ## License
 
 The code is released under the MIT License (see `LICENSE`). The donor bank is derived from the Learn2Design 2026 dataset, also under the MIT License (see `DATASET_LICENSE.txt`).
