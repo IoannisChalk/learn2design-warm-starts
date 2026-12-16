@@ -18,7 +18,7 @@ We start from known designs (donors): the best designs of the 16 lowest-loss top
 
 ## Files
 
-- `submission.py`: the algorithm, exactly as submitted for the final evaluation
+- `submission.py`: the algorithm as submitted for the final evaluation; only the header comment was rewritten
 - `l2d_bank_f64.npz`: the donor designs, derived from the Learn2Design 2026 dataset (see `DATASET_LICENSE.txt`)
 - `requirements.txt`: empty, as submitted; no dependencies beyond the competition environment
 

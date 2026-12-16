@@ -1,12 +1,11 @@
-"""Mark V (= Mark IV with exactly two random fills for every donor and symmetry): transfer top Differometor-30k designs (float64 bank) to the new topology through the 8 symmetries
-of the grid, with several random fills for parameters the donor lacks, successive-halving screening rounds
-(coarse-to-fine phase step schedule), and refinement of the finalists until the budget ends.
-Changes from Mark I: (1) float64 donor bank, (2) the readout beamsplitter (bhbs) is transferred from the donor,
-(3) refinement continues each finalist with its optimizer state (m, v, H, t) instead of resetting it,
-(4) start conversion to the unbounded space as in the Mark II experiments (u clipped to [1e-7, 1-1e-7]),
-(5) Mark IV: phases follow the same learning-rate schedule as all other parameters (no separate phase program), also in the refinement,
-(6) Mark V: fills are drawn exactly as with three fills (same random fills), but only the first two are kept for every donor and symmetry
-    (256 equal trials), so the time of the dropped third fill goes to refinement.
+"""Warm starts from known designs for gravitational-wave detector optimization.
+Final entry of team giannischalk to Learn2Design 2026 ("Mark V").
+
+The best designs of the 16 lowest-loss topologies in Differometor-30k (float64 bank)
+are transferred to the target topology through the 8 symmetries of the grid.
+Parameters the donor lacks are filled randomly, twice, giving 256 warm starts.
+The starts are screened with successive halving (256 -> 48 -> 8), and the finalists
+are refined with a full-matrix variant of Adam until the budget ends.
 
 Uses only the public Objective API: problem_spec, optimization_pairs, bounds, random_params_*,
 warmup_* before start_logging, vmap_value_and_grad_aux afterwards. No simulator imports.
