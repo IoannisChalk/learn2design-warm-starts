@@ -1,9 +1,11 @@
-# Warm Starts from Known Designs for Gravitational-Wave Detector Optimization
+<h1 align="center">Warm Starts from Known Designs for<br>Gravitational-Wave Detector Optimization</h1>
 
-Ioannis Chalkiadakis, Katerina Pastra  
-Institute for Language and Speech Processing, Athena Research Center, Greece
+<p align="center">
+<b>Ioannis Chalkiadakis &nbsp;·&nbsp; Katerina Pastra</b><br>
+<b>Institute for Language and Speech Processing, Athena Research Center, Greece</b>
+</p>
 
-Code and [poster](poster.pdf) of our entry (Codabench team: `giannischalk`) to [Learn2Design 2026](https://github.com/artificial-scientist-lab/Learn2Design-2026), a NeurIPS 2026 Competition Track challenge. Official result: **10th of 110** in the final round (mean loss −0.458), and 7th in the organizers' extended evaluation of the ten leading entries on 50 topologies (mean loss −0.461). See the [official results](https://github.com/artificial-scientist-lab/Learn2Design-2026/tree/main/competition_data/round4).
+Code and [poster](poster.pdf) of our entry (Codabench team: `giannischalk`) to [Learn2Design 2026](https://github.com/artificial-scientist-lab/Learn2Design-2026), a NeurIPS 2026 Competition Track challenge. Official result: **top 10 of 110 teams** in the final round (10th, mean loss −0.458), and **7th of the top ten** in the organizers' extended evaluation on 50 topologies (mean loss −0.461). See the [official results](https://github.com/artificial-scientist-lab/Learn2Design-2026/tree/main/competition_data/round4).
 
 ## Learn2Design 2026
 
