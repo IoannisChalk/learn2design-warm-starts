@@ -53,6 +53,14 @@ Every topology is a 3 × 3 grid of cells, each with a beamsplitter and 4 mirrors
 
 **How we confirmed it:** at 90 designs we computed the second derivatives of the loss (the Hessian), which show how the effect of one setting changes when another changes. Almost every setting that matters, a median of **93%**, is strongly coupled to at least one other. From the same starts, full-matrix Adam beat Adam over 1,500 steps on **9 of 10** topologies.
 
+**In detail** (Section 2.2 of the [report](https://doi.org/10.5281/zenodo.25296263)):
+
+- Gradients are clipped to norm at most 1.
+- We keep moving averages, with Adam's decay and bias correction, of the gradient, of its square, and of the full D × D matrix of gradient outer products (D ≈ 200).
+- **Direction:** the averaged gradient multiplied by the inverse square root of that matrix, computed exactly by eigendecomposition at every step, with damping proportional to its mean eigenvalue.
+- **Step length:** taken from Adam. Direction from the full matrix and length from Adam is a combination known as grafting (Agarwal et al., 2020).
+- Each trajectory keeps its own optimizer state, so parallel trajectories are never coupled.
+
 ## Results: the starting designs matter
 
 Same algorithm and time; only the 16 starting designs change.
