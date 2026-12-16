@@ -31,3 +31,7 @@ python tools/validate_submission.py submission.zip --run-local --max-time-second
 ```
 
 Omit `--max-time-seconds` to use the official four-hour budget.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). The donor bank is derived from the Learn2Design 2026 dataset, also under the MIT License (see `DATASET_LICENSE.txt`).
