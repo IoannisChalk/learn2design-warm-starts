@@ -3,28 +3,53 @@
 Ioannis Chalkiadakis, Katerina Pastra  
 Institute for Language and Speech Processing, Athena Research Center, Greece
 
-Code of our entry (Codabench team: `giannischalk`) to [Learn2Design 2026](https://github.com/artificial-scientist-lab/Learn2Design-2026), a NeurIPS 2026 Competition Track challenge on the design of gravitational-wave detectors.
+Code and [poster](poster.pdf) of our entry (Codabench team: `giannischalk`) to [Learn2Design 2026](https://github.com/artificial-scientist-lab/Learn2Design-2026), a NeurIPS 2026 Competition Track challenge. Official result: **10th of 110** in the final round (mean loss −0.458), and 7th in the organizers' extended evaluation of the ten leading entries on 50 topologies (mean loss −0.461). See the [official results](https://github.com/artificial-scientist-lab/Learn2Design-2026/tree/main/competition_data/round4).
 
-## Results
+## Learn2Design 2026
 
-- **10th of 110** in the final round (mean loss −0.458; lower is better)
-- **7th** in the organizers' extended evaluation of the ten leading entries on 50 topologies (mean loss −0.461)
+A NeurIPS competition on algorithms that **tune gravitational-wave detectors**.
 
-Official results: [competition_data/round4](https://github.com/artificial-scientist-lab/Learn2Design-2026/tree/main/competition_data/round4)
+**Gravitational waves** are tiny ripples in spacetime, produced by events such as colliding black holes. They are detected with **interferometers**: laser light is split, sent along different paths and recombined, and its **interference** reveals tiny changes in the path lengths, such as those caused by a passing wave.
 
-## Method
+**Topology:** which optical component, and in which orientation, sits at each position of the grid (below). It is given and fixed.
 
-We start from known designs (donors): the best designs of the 16 lowest-loss topologies in the Differometor-30k dataset. Each donor is transferred to the target topology through 8 geometric variants of the grid (rotations and reflections), and parameters with no donor value are set randomly, twice, giving 256 warm starts. The starts are screened with successive halving, and each one is optimized with a full-matrix variant of Adam.
+**Loss:** a differentiable simulator condenses the sensitivity of a design across frequencies into one number, so gradients are available. Lower is better; **0** matches the competition's human-designed reference, **below 0** beats it. Designs must respect physical limits, such as on power, to count.
 
-![Method: transfer of donor designs and successive halving](method.png)
+**The task:** for an unseen topology, choose its about 200 settings so as to minimize the loss, with **4 hours on one H100 GPU per topology**; algorithms are evaluated on **10 topologies**.
+
+**Why it is hard:** the loss is a **non-convex** function of about 200 settings, and **extremely sensitive**: a tiny change in the starting point, of only 10⁻⁸, can lead to a very different result.
+
+## A topology
+
+<p align="center"><img src="topology.png" alt="A topology: a 3 x 3 grid of cells with 12 ports around it" width="620"></p>
+
+Every topology is a 3 × 3 grid of cells, each with a beamsplitter and 4 mirrors, and 12 ports around it. The competition gives the topology; the algorithm chooses its **about 200 settings**: how much each mirror reflects, its fine position and mass, the laser powers, the squeezing and the distances.
+
+## How it works
+
+**Idea:** an experienced physicist would not tune a new detector from scratch, but would start from designs that already work. The organizers provide about **30,000 optimized designs**, from a 360,000 GPU-hour search; we transfer the best of them onto the new topology and let gradient-based optimization adapt them.
+
+**1. Transfer.** Take the best designs (**donors**) of the **16 best topologies** (a number set by the time budget). A donor's useful parts may line up with the new topology only after the grid is turned or mirrored, so we copy each one in all **8 rotations and reflections**, and fill the settings it lacks at random, **twice**: 16 × 8 × 2 = **256 starts**.
+
+**2. Keep the best.** Which start will work best is not known in advance, so all 256 are optimized briefly and only the best continue: **256 → 48 → 8**.
+
+**3. Keep improving.** The best 8 continue until the time budget ends.
+
+![Transfer of donor designs and successive halving](method.png)
 
 *Topology renderings: Learn2Design 2026 documentation.*
 
-A one-page overview is in the [poster](poster.pdf).
+### Our optimizer: full-matrix Adam
 
-## The starting designs matter
+**Why:** the settings are **coupled**: the best value of one depends on the others. In a cavity of two mirrors, what matters is their combined position, so moving one changes the best position of the other.
 
-Same algorithm and time; only the 16 starting designs change. These are our own runs on 10 test topologies (A100 GPU, competition time budget), not the official evaluation. Loss per topology, lower is better; best in bold.
+**What:** Adam keeps **one number per setting** and gives each setting its own step size. Full-matrix Adam keeps **one number per pair of settings** (a 200 × 200 table) that records whose gradients rise and fall together, and moves those settings together. It builds on full-matrix AdaGrad (Duchi et al., 2011).
+
+**How we confirmed it:** at 90 designs we computed the second derivatives of the loss (the Hessian), which show how the effect of one setting changes when another changes. Almost every setting that matters, a median of **93%**, is strongly coupled to at least one other. From the same starts, full-matrix Adam beat Adam over 1,500 steps on **9 of 10** topologies.
+
+## Results: the starting designs matter
+
+Same algorithm and time; only the 16 starting designs change.
 
 | Test topology | 16 best (ours) | Next 16 | 16 random |
 |:---:|:---:|:---:|:---:|
@@ -40,16 +65,29 @@ Same algorithm and time; only the 16 starting designs change. These are our own 
 | 10 | **−0.48** | −0.30 | +0.16 |
 | Mean | −0.49 | −0.26 | +0.11 |
 
-## Files
+Loss per test topology; best in bold. Our runs: A100 GPU, competition time budget (not the official evaluation).
+
+## Summary
+
+**Findings**
+
+- With the **best known designs**, the loss was **below 0 on all 10 test topologies** in our runs, and lower than with the next 16 on 9 of 10 and with random designs on all 10.
+- **The winning start is rarely the obvious one.** The transfer whose components line up best with the target gave the final design on only 1 of 10 topologies, and on 5 of 10 the final design came from the second random fill. This supports keeping all of them.
+- From the same starts, over 1,500 steps, **full-matrix Adam** beat standard Adam on 9 of 10 topologies.
+
+**Open questions**
+
+- What makes a particular transfer succeed is still unknown.
+- Using more donors and fills would need more compute.
+- The hyperparameters were set by hand; tuning them could help.
+
+## Code
 
 - `submission.py`: the algorithm as submitted for the final evaluation; only the header comment was rewritten
 - `l2d_bank_f64.npz`: the donor designs, derived from the Learn2Design 2026 dataset (see `DATASET_LICENSE.txt`)
 - `requirements.txt`: empty, as submitted; no dependencies beyond the competition environment
-- `poster.pdf`, `method.png`: poster of the method and the diagram shown above
 
-## Running
-
-The code runs inside the competition benchmark (`dfbench`). Set up the environment as in the [organizers' instructions](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/docs/submission.md), put `submission.py`, `l2d_bank_f64.npz` and `requirements.txt` in `submission.zip`, and run from their repository:
+The code runs inside the competition benchmark (`dfbench`). Set up the environment as in the [organizers' instructions](https://github.com/artificial-scientist-lab/Learn2Design-2026/blob/main/docs/submission.md), put the three files above in `submission.zip`, and run from their repository:
 
 ```bash
 python tools/validate_submission.py submission.zip --run-local --max-time-seconds 300
