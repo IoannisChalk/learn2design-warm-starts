@@ -5,7 +5,11 @@
 <b>Institute for Language and Speech Processing, Athena Research Center, Greece</b>
 </p>
 
-Code and [poster](poster.pdf) of our entry (Codabench team: `giannischalk`) to [Learn2Design 2026](https://github.com/artificial-scientist-lab/Learn2Design-2026), a NeurIPS 2026 Competition Track challenge. Official result: **top 10 of 110 teams** in the final round (10th, mean loss −0.458), and **7th of the top ten** in the organizers' extended evaluation on 50 topologies (mean loss −0.461). See the [official results](https://github.com/artificial-scientist-lab/Learn2Design-2026/tree/main/competition_data/round4).
+<p align="center">
+<a href="https://doi.org/10.5281/zenodo.25296263"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25296263.svg" alt="DOI: 10.5281/zenodo.25296263"></a>
+</p>
+
+Code, [technical report](https://doi.org/10.5281/zenodo.25296263) and [poster](poster.pdf) of our entry (Codabench team: `giannischalk`) to [Learn2Design 2026](https://github.com/artificial-scientist-lab/Learn2Design-2026), a NeurIPS 2026 Competition Track challenge. Official result: **top 10 of 110 teams** in the final round (10th, mean loss −0.458), and **7th of the top ten** in the organizers' extended evaluation on 50 topologies (mean loss −0.461). See the [official results](https://github.com/artificial-scientist-lab/Learn2Design-2026/tree/main/competition_data/round4).
 
 ## Learn2Design 2026
 
@@ -96,6 +100,21 @@ python tools/validate_submission.py submission.zip --run-local --max-time-second
 ```
 
 Omit `--max-time-seconds` to use the official four-hour budget.
+
+## How to cite
+
+Chalkiadakis, I., & Pastra, K. (2026). *Warm Starts from Known Designs for Gravitational-Wave Detector Optimization*. Zenodo. https://doi.org/10.5281/zenodo.25296263
+
+```bibtex
+@misc{chalkiadakis2026warm,
+  title     = {Warm Starts from Known Designs for Gravitational-Wave Detector Optimization},
+  author    = {Chalkiadakis, Ioannis and Pastra, Katerina},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25296263},
+  url       = {https://doi.org/10.5281/zenodo.25296263}
+}
+```
 
 ## Acknowledgments and references
 
